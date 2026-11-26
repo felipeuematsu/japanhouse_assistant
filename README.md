@@ -57,17 +57,29 @@ O script não traz nome, CPF nem endereço do comprador.
    ```
 4. Em **Authentication › URL Configuration**, ponha o endereço do site em *Site URL* e em *Redirect URLs*.
 5. Em **Project Settings › API**, copie a *Project URL* e a chave **anon / publishable**. Nunca use a chave `service_role` / secret no app.
-6. No GitHub, em **Settings › Secrets and variables › Actions › Variables**, crie:
+6. Na Cloudflare, em **Workers & Pages › japanhouse-central › Settings › Variables and Secrets**, crie (tipo texto, ambiente Production):
    - `VITE_SUPABASE_URL`
    - `VITE_SUPABASE_ANON_KEY`
 
-   Para rodar no computador, use um arquivo `.env.local` com as mesmas variáveis.
+   Depois, em **Deployments**, use **Retry deployment** para o site pegar as variáveis. Para rodar no computador, use um arquivo `.env.local` com as mesmas variáveis.
 
 A segurança fica no banco: cada tabela tem RLS e só e-mails da tabela `membros` leem ou gravam.
 
-## Publicação
+## Publicação (Cloudflare Pages)
 
-O workflow `.github/workflows/pages.yml` testa, gera e publica no GitHub Pages a cada push na `main`.
+O site é publicado pela Cloudflare Pages a cada push na `main` (o repositório pode ser privado).
+
+1. Em <https://dash.cloudflare.com>, abra **Workers & Pages › Create › Pages › Connect to Git** e autorize só o repositório `japanhouse_assistant`.
+2. Configuração do build:
+   - Project name: `japanhouse-central`
+   - Production branch: `main`
+   - Framework preset: `Vite` (ou `None`)
+   - Build command: `npm run build`
+   - Build output directory: `dist`
+3. **Save and Deploy**. O endereço fica `https://japanhouse-central.pages.dev`.
+4. Domínio próprio (opcional): em **Custom domains**, adicione por exemplo `central.japanhouse.com.br` e crie na GoDaddy o CNAME `central` → `japanhouse-central.pages.dev`.
+
+A versão do Node vem de `.node-version`, e `public/_headers` impede que buscadores indexem o site. O workflow `.github/workflows/ci.yml` só roda testes e build no GitHub.
 
 ## Dados
 
