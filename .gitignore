@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+.env.local
+*.local
+# dados reais nunca vão para o repositório (ele é público)
+dados/
+*.xlsx
+tests/*.local.test.ts

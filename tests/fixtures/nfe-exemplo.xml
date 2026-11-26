@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc versao="4.00" xmlns="http://www.portalfiscal.inf.br/nfe">
+  <NFe xmlns="http://www.portalfiscal.inf.br/nfe">
+    <infNFe Id="NFe35990100000000000191550010000001231000000010" versao="4.00">
+      <ide><mod>55</mod><serie>1</serie><nNF>123</nNF><dhEmi>2026-11-10T10:00:00-03:00</dhEmi></ide>
+      <emit><CNPJ>00000000000191</CNPJ><xNome>FORNECEDOR EXEMPLO LTDA</xNome></emit>
+      <dest><CNPJ>61163233000108</CNPJ><xNome>DESTINATARIO</xNome></dest>
+      <det nItem="1"><prod><cProd>A1</cProd><cEAN>7890000000017</cEAN><xProd>PRODUTO A</xProd><NCM>19023000</NCM><CFOP>5102</CFOP><uCom>UN</uCom><qCom>10.0000</qCom><vUnCom>2.50</vUnCom><cEANTrib>7890000000017</cEANTrib></prod></det>
+      <det nItem="2"><prod><cProd>B2</cProd><cEAN>SEM GTIN</cEAN><xProd>PRODUTO B CX 12</xProd><NCM>17049020</NCM><CFOP>5102</CFOP><uCom>CX</uCom><qCom>2.0000</qCom><vUnCom>24.00</vUnCom><cEANTrib>SEM GTIN</cEANTrib></prod></det>
+      <total><ICMSTot><vNF>73.00</vNF></ICMSTot></total>
+    </infNFe>
+  </NFe>
+  <protNFe><infProt><chNFe>35990100000000000191550010000001231000000010</chNFe></infProt></protNFe>
+</nfeProc>
